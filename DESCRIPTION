@@ -1,19 +1,16 @@
 Package: sigAudit
 Type: Package
-Title: Gain Accounting for Multi-Algorithm Search in Omics Prognostics
+Title: Comparator-Dependent Gain Accounting for Algorithm Search in Omics Survival Prediction
 Version: 0.1.0
-Authors@R: person("Ziming", "Zhao", email = "13317834871@163.com",
-    role = c("aut", "cre"))
-Description: Implements reference-adjusted gain accounting for omics prognostic
-    modelling. For a candidate pool evaluated on validation and held-out test
-    partitions, it computes `Gv` (validation gain over a fixed reference), `Gt`
-    (held-out gain) and `Orel = Gv - Gt` (reference-adjusted selection optimism),
-    and compares selection rules (argmax, top-k ensembles, resampling remedies)
-    on a common task set. `audit_predictions()` runs the accounting directly from
-    per-candidate validation and test risk scores, with constant and duplicate
-    diagnostics and stratified summaries, and without retraining. It separates
-    selection on a noisy criterion from comparison against a weak baseline, and
-    keeps `Oraw` distinct from `Orel`.
+Authors@R: person("Ziming", "Zhao", email = "13317834871@163.com", role = c("aut", "cre"))
+Description: A toolkit for auditing how much of a validation-selected gain
+    from multi-algorithm search survives on held-out data, and how that
+    answer depends on a fixed comparator. It provides reference-adjusted
+    gain accounting, rule comparison, exact reference-anchored search-budget
+    curves, constant and duplicate diagnostics, and a prediction-level entry
+    that works on saved risk scores without refitting. The package also
+    retains experimental modules for optimism, transportability and
+    concordance checks.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
